@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Mouse Pro — Training &amp; Live Controller</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 24px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .header h2 { margin: 0; color: #38bdf8; }
+    .btn {
+      background: #22c55e;
+      color: #0f172a;
+      border: none;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+      margin-right: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card h4 { margin: 0 0 8px 0; color: #f8fafc; font-size: 16px; }
+    .card p { margin: 0 0 12px 0; color: #94a3b8; font-size: 13.5px; }
+    .badge {
+      display: inline-block;
+      background: #0284c7;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .telemetry-bar {
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .telemetry-bar h4 { margin: 0 0 12px 0; color: #38bdf8; }
+    .fingers-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .finger-pill {
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      background: #475569;
+      color: #e2e8f0;
+    }
+    .finger-pill.up {
+      background: #22c55e;
+      color: #0f172a;
+    }
+    #live-page { display: none; }
+    .live-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .video-box {
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .video-box img {
+      width: 100%;
+      max-width: 820px;
+      border-radius: 8px;
+    }
+    .hud-panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .gesture-banner {
+      background: #0284c7;
+      color: #fff;
+      text-align: center;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+    .metric { margin-bottom: 12px; }
+    .metric label { display: block; font-size: 12px; color: #94a3b8; }
+    .metric span { font-size: 15px; font-weight: 700; color: #f8fafc; }
+    @media (max-width: 900px) {
+      .live-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="training-page">
+    <div class="header">
+      <h2>Virtual Mouse Pro — Interactive Finger Training &amp; Calibration</h2>
+      <button class="btn" onclick="launchLiveController()">Start Virtual Mouse</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h4>Move Cursor</h4>
+        <p>Extend only your Index Finger inside the green tracking box.</p>
+        <span class="badge">Index Only</span>
+      </div>
+      <div class="card">
+        <h4>Left Click</h4>
+        <p>Quickly pinch Index + Thumb (&lt; 0.45s).</p>
+        <span class="badge">Quick Pinch</span>
+      </div>
+      <div class="card">
+        <h4>Right Click</h4>
+        <p>Pinch Middle Finger + Thumb together.</p>
+        <span class="badge">Middle Pinch</span>
+      </div>
+      <div class="card">
+        <h4>Drag &amp; Drop</h4>
+        <p>Pinch and hold Index + Thumb (&gt; 0.45s) while moving.</p>
+        <span class="badge">Hold Pinch</span>
+      </div>
+      <div class="card">
+        <h4>Double / Middle Click</h4>
+        <p>Touch Index + Middle (Double) or extend 3 fingers (Middle).</p>
+        <span class="badge">Multi-Finger</span>
+      </div>
+      <div class="card">
+        <h4>Scroll &amp; Volume</h4>
+        <p>V-sign (Scroll) or Index + Pinky Rock-On (System Volume).</p>
+        <span class="badge">Top / Bottom Zone</span>
+      </div>
+      <div class="card">
+        <h4>Minimize All Windows</h4>
+        <p>Swipe a full 5-finger open hand from top to bottom.</p>
+        <span class="badge">Win+D Shortcut</span>
+      </div>
+      <div class="card">
+        <h4>5s Workstation Lock</h4>
+        <p>Hold a closed fist (0 fingers) continuously for 5.0 seconds.</p>
+        <span class="badge" style="background:#ef4444;">Security Lock</span>
+      </div>
+    </div>
+
+    <div class="telemetry-bar">
+      <h4>Live 5-Finger Telemetry (OS Control Paused During Training)</h4>
+      <div class="fingers-row">
+        <div id="f0" class="finger-pill">Thumb: DOWN</div>
+        <div id="f1" class="finger-pill">Index: DOWN</div>
+        <div id="f2" class="finger-pill">Middle: DOWN</div>
+        <div id="f3" class="finger-pill">Ring: DOWN</div>
+        <div id="f4" class="finger-pill">Pinky: DOWN</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="live-page">
+    <div class="header">
+      <h2>Live Virtual Mouse HUD &amp; Controller</h2>
+      <div>
+        <button class="btn btn-secondary" onclick="backToTraining()">Back to Training (Pause OS Control)</button>
+      </div>
+    </div>
+
+    <div class="live-layout">
+      <div class="video-box">
+        <img src="/video_feed" alt="Live Webcam Hand Tracking Feed" />
+      </div>
+      <div class="hud-panel">
+        <div id="hud-gesture" class="gesture-banner">IDLE</div>
+        <div class="metric"><label>Screen Resolution</label><span id="hud-res">1920 x 1080</span></div>
+        <div class="metric"><label>Mapped Cursor</label><span id="hud-cursor">(0, 0)</span></div>
+        <div class="metric"><label>1-Euro Smoothing</label><span>Active (min_cutoff=1.0, beta=0.05)</span></div>
+        <div class="metric"><label>Detection Confidence</label><span id="hud-conf">0.00</span></div>
+        <div class="metric"><label>Frame Rate</label><span id="hud-fps">0.0 FPS</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fingerNames = ["Thumb", "Index", "Middle", "Ring", "Pinky"];
+
+    function setControlState(enabled) {
+      fetch("/toggle_control", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled: enabled })
+      });
+    }
+
+    function launchLiveController() {
+      document.getElementById("training-page").style.display = "none";
+      document.getElementById("live-page").style.display = "block";
+      setControlState(true);
+    }
+
+    function backToTraining() {
+      setControlState(false);
+      document.getElementById("live-page").style.display = "none";
+      document.getElementById("training-page").style.display = "block";
+    }
+
+    setInterval(() => {
+      fetch("/telemetry")
+        .then(r => r.json())
+        .then(data => {
+          if (data.fingers && data.fingers.length === 5) {
+            data.fingers.forEach((state, idx) => {
+              const el = document.getElementById("f" + idx);
+              if (el) {
+                el.innerText = fingerNames[idx] + ": " + (state === 1 ? "UP" : "DOWN");
+                el.className = "finger-pill" + (state === 1 ? " up" : "");
+              }
+            });
+          }
+          document.getElementById("hud-gesture").innerText = data.gesture;
+          document.getElementById("hud-res").innerText = data.screen_res;
+          document.getElementById("hud-cursor").innerText = "(" + data.cursor[0] + ", " + data.cursor[1] + ")";
+          document.getElementById("hud-conf").innerText = data.confidence.toFixed(2);
+          document.getElementById("hud-fps").innerText = data.fps.toFixed(1) + " FPS";
+        })
+        .catch(() => {});
+    }, 200);
+  </script>
+</body>
+</html>
